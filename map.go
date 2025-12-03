@@ -34,7 +34,11 @@ func fetchAndCacheLocation(config *Config, url string) (*pokeLocation, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer res.Body.Close()
+	defer func() {
+		if err := res.Body.Close(); err != nil {
+			log.Printf("error closing response body: %v", err)
+		}
+	}()
 
 	decoder := json.NewDecoder(res.Body)
 	if err = decoder.Decode(&result); err != nil {
