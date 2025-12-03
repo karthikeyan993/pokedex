@@ -1,0 +1,9 @@
+.idea/
+repl.log
+*.log
+.env
+.DS_Store
+bin/
+dist/
+*.swp
+*.swo
